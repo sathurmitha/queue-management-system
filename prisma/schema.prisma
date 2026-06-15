@@ -1,0 +1,69 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+  STAFF
+}
+
+enum DepartmentStatus {
+  ACTIVE
+  INACTIVE
+  PAUSED
+}
+
+enum TokenStatus {
+  WAITING
+  CALLED
+  COMPLETED
+  SKIPPED
+}
+
+model User {
+  id                  String    @id @default(uuid())
+  name                String
+  email               String    @unique
+  phoneNumber         String?
+  password            String?
+  role                Role      @default(USER)
+  googleId            String?   @unique
+  emailVerified       Boolean   @default(false)
+  verificationCode    String?
+  verificationExpires DateTime?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+  tokens              Token[]
+}
+
+model Department {
+  id                 String           @id @default(uuid())
+  name               String           @unique
+  averageServiceTime Int              @default(15)
+  status             DepartmentStatus @default(ACTIVE)
+  currentTokenId     String?
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+  tokens             Token[]
+}
+
+model Token {
+  id                String      @id @default(uuid())
+  tokenNumber       String
+  userId            String
+  user              User        @relation(fields: [userId], references: [id])
+  departmentId      String
+  department        Department  @relation(fields: [departmentId], references: [id])
+  status            TokenStatus @default(WAITING)
+  estimatedWaitTime Int         @default(0)
+  qrCode            String      @default("")
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+}

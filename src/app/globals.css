@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+:root {
+  --background: #F8F1E8;
+  --foreground: #2E2E2E;
+  
+  --color-primary-pink: #FF7B8B;
+  --color-secondary-peach: #FFA26B;
+  --color-soft-coral: #FF8F8F;
+  --color-cream-white: #FFF9F2;
+  --color-text-primary: #2E2E2E;
+  --color-text-secondary: #777777;
+  
+  --color-glass-bg: rgba(255, 255, 255, 0.45);
+  --color-glass-border: rgba(255, 255, 255, 0.35);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  
+  /* Custom colors */
+  --color-primary-pink: var(--color-primary-pink);
+  --color-secondary-peach: var(--color-secondary-peach);
+  --color-soft-coral: var(--color-soft-coral);
+  --color-cream-white: var(--color-cream-white);
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-glass-bg: var(--color-glass-bg);
+  --color-glass-border: var(--color-glass-border);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Glassmorphism utility class */
+.glass-card {
+  background: var(--color-glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-glass-border);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+  border-radius: 30px;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px -10px rgba(255, 123, 139, 0.2);
+}
+
+/* Micro-animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.8; box-shadow: 0 0 15px rgba(255, 123, 139, 0.4); }
+  50% { opacity: 1; box-shadow: 0 0 30px rgba(255, 123, 139, 0.8); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2.5s infinite;
+}
